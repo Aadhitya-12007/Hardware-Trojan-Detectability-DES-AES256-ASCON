@@ -1,0 +1,24 @@
+# Local Python runs
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Workstation files and synthesis outputs
+.DS_Store
+Thumbs.db
+.Xil/
+*.jou
+*.log
+*.wdb
+*.runs/
+*.cache/
+*.sim/
+
+# Keep manuscript drafts and administrative records out of the dataset
+*.docx
+*.pptx
+*.pdf
+~$*
+.env
+.env.*

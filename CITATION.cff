@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+type: dataset
+message: "Please cite this dataset when using the archived power estimates or switching traces."
+title: "Architecture-Dependent Hardware Trojan Detectability: A Comparative Dual-Metric Analysis Across DES, AES-256, and ASCON"
+authors:
+  - given-names: "Rahimunnisa"
+    family-names: "K."
+    affiliation: "Easwari Engineering College"
+  - given-names: "Aadhitya"
+    family-names: "G."
+    affiliation: "Easwari Engineering College"
+  - given-names: "Abhyjeet"
+    family-names: "J."
+    affiliation: "Easwari Engineering College"
+  - given-names: "Dharnesh"
+    family-names: "S."
+    affiliation: "Easwari Engineering College"
+repository-code: "https://github.com/Aadhitya-12007/Hardware-Trojan-Detectability-DES-AES256-ASCON"
+abstract: "Vivado power estimates and simulated switching activity for three golden FPGA designs and twelve benchmark variants. The paper compares T500 and T2300 across DES, AES-256 and ASCON."
+keywords:
+  - hardware security
+  - hardware Trojan detection
+  - FPGA
+  - switching activity
+  - power estimation
+  - SAIF
