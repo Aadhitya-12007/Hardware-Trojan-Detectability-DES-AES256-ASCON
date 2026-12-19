@@ -19,6 +19,7 @@ Thumbs.db
 *.docx
 *.pptx
 *.pdf
+!Manuscript/*.pdf
 ~$*
 .env
 .env.*

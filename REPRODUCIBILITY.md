@@ -1,6 +1,6 @@
 # Reproducing the power and switching comparisons
 
-[Analysis code](analyze.py) · [Results](results.csv) · [Input manifest](data/manifest.csv)
+[Analysis code](Scripts/analyze.py) · [Results](results.csv) · [Input manifest](Scripts/manifest.csv)
 
 The checks reproduce calculations from archived simulation files. Each comparison uses the golden run of the same core. The paper covers **T500 and T2300**. The wider thesis also covers **T2600 and DoS**, which appear as `supplement` in the CSV.
 
@@ -35,9 +35,9 @@ The parser accepts the archived single-line XSim record format with a 1 ps times
 
 | Item | Manuscript | Evidence in the archive |
 | --- | --- | --- |
-| DES T2300 ΔTC | Table III gives +2,140 | [Golden](data/DES_Golden.saif) has 962 transitions and [T2300](data/DES_T2300.saif) has 1,047. The difference is **+85**, as in thesis Table 5.8. |
+| DES T2300 ΔTC | Table III gives +2,140 | [Golden](Simulation_SAIF/DES/Golden.saif) has 962 transitions and [T2300](Simulation_SAIF/DES/T2300.saif) has 1,047. The difference is **+85**, as in thesis Table 5.8. |
 | ASCON high-impedance records | Table III lists 0 for T500 and 308 for T2300 | The reference, T500 and T2300 have **151, 151 and 308** records with positive TZ. The corresponding changes are **0 and +157**. Absolute counts and changes need separate labels. |
-| AES-256 T2300 power | Table II gives +110.80% total and −1.24% dynamic | The [reference](data/AES-256_Golden.power.txt) and [variant](data/AES-256_T2300.power.txt) report 8.764 and 18.474 W total. These printed values give **+110.79%**. The dynamic values, 5.181 and 5.117 W, give **−1.24%**. |
+| AES-256 T2300 power | Table II gives +110.80% total and −1.24% dynamic | The [reference](Power_Reports/AES-256/Golden.txt) and [variant](Power_Reports/AES-256/T2300.txt) report 8.764 and 18.474 W total. These printed values give **+110.79%**. The dynamic values, 5.181 and 5.117 W, give **−1.24%**. |
 | Vivado version | Section IV-C lists 2023.2 throughout | The DES and ASCON report headers list **2025.1**. AES-256 headers list **2023.2**. The script uses the report headers for this field. |
 
 All twelve raw ΔTC comparisons agree with Table 5.8 in the final thesis report. Table 5.7 also gives the absolute ASCON counts above. The archive keeps the original measurements and makes discrepancies explicit.
@@ -66,4 +66,4 @@ The earlier README associates the large positive total-power value with T2, whil
 
 ## Recheck a download
 
-Run `python analyze.py --check` and `python -m unittest -v` from the directory containing this file. Both commands use Python’s standard library. The expected summary is **30 inputs, 15 designs and 42,503 records**. The verifier normalizes CRLF to LF when checking distributed input digests. Use `original_sha256` in the manifest only for original, unredacted project files.
+Run `python Scripts/analyze.py --check` and `python -m unittest discover -s Scripts -v` from the directory containing this file. Both commands use Python’s standard library. The expected summary is **30 inputs, 15 designs and 42,503 records**. The verifier normalizes CRLF to LF when checking distributed input digests. Use `original_sha256` in the manifest only for original, unredacted project files.
